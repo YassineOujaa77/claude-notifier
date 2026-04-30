@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "async": true,
+            "command": "case \"$(uname)\" in Darwin) command -v terminal-notifier >/dev/null && terminal-notifier -title \"Claude Code\" -message \"Task finished\" -sound Glass -group claude-code 2>/dev/null || osascript -e 'display notification \"Task finished\" with title \"Claude Code\" sound name \"Glass\"' 2>/dev/null ;; Linux) command -v notify-send >/dev/null && notify-send \"Claude Code\" \"Task finished\" ;; esac; exit 0"
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "try { Import-Module BurntToast -ErrorAction Stop; New-BurntToastNotification -Text 'Claude Code','Task finished' } catch { try { msg * 'Claude Code: Task finished' } catch {} }"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "async": true,
+            "command": "MSG=$(jq -r '.message // \"Input needed\"'); case \"$(uname)\" in Darwin) command -v terminal-notifier >/dev/null && terminal-notifier -title \"Claude Code\" -message \"$MSG\" -sound Funk -group claude-code 2>/dev/null || osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title \"Claude Code\" sound name \"Funk\"' -e 'end run' -- \"$MSG\" 2>/dev/null ;; Linux) command -v notify-send >/dev/null && notify-send \"Claude Code\" \"$MSG\" ;; esac; exit 0"
+          },
+          {
+            "type": "command",
+            "shell": "powershell",
+            "async": true,
+            "command": "$j = $input | Out-String | ConvertFrom-Json; $msg = if ($j.message) { $j.message } else { 'Input needed' }; try { Import-Module BurntToast -ErrorAction Stop; New-BurntToastNotification -Text 'Claude Code',$msg } catch { try { msg * \"Claude Code: $msg\" } catch {} }"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "claude-notifier",
+  "version": "1.0.0",
+  "description": "Native OS notifications when Claude Code finishes a task or needs input. Cross-platform: macOS (terminal-notifier / osascript), Linux (notify-send), Windows (BurntToast / msg).",
+  "author": {
+    "name": "Yassine Oujaa",
+    "email": "yassineoujaa42@gmail.com"
+  }
+}

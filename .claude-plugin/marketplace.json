@@ -1,0 +1,15 @@
+{
+  "name": "claude-notifier",
+  "owner": {
+    "name": "Yassine Oujaa",
+    "email": "yassineoujaa42@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-notifier",
+      "source": "./plugin",
+      "description": "Native OS notifications when Claude Code finishes a task or needs input",
+      "version": "1.0.0"
+    }
+  ]
+}
